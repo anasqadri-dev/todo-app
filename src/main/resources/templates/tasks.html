@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>anasqadri-dev Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="card">
+    <h1>
+        <i class="fas fa-leaf"></i>
+        <span>tasks todo</span>
+    </h1>
+
+    <form action="/" method="post" class="add-form">
+        <div class="input-wrap">
+            <input type="text" name="title" placeholder="new task ..." required>
+        </div>
+        <button type="submit" class="btn">
+            <i class="fas fa-plus-circle"></i> Add
+        </button>
+    </form>
+
+    <div class="task-list">
+        <th:block th:each="task : ${tasks}">
+            <div class="task-item" th:classappend="${task.isCompleted} ? 'completed' : ''">
+                <div class="checkbox-wrapper">
+                    <a th:href="@{'/toggle/' + ${task.taskId}}" class="action-link">
+                        <input type="checkbox"
+                               th:checked="${task.isCompleted}"
+                               onclick="window.location.href=this.closest('a').href; return false;" />
+                    </a>
+                </div>
+
+                <span class="task-title" th:text="${task.title}">Task title</span>
+
+                <div class="task-actions">
+                    <a th:href="@{'/delete/' + ${task.taskId}}" class="action-link" title="Delete">
+                        <i class="fas fa-trash-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </th:block>
+
+        <div th:if="${#lists.isEmpty(tasks)}" class="empty-state">
+            <i class="fas fa-seedling"></i>
+            <span>nothing yet<br>add a task</span>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>
